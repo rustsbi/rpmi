@@ -24,6 +24,7 @@ pub const RETRIEVE_CURRENT_MESSAGE: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct RetrieveCurrentMessageRequest {
+    /// Index of the first entry requested.
     pub start_index: u32,
 }
 
@@ -31,9 +32,13 @@ pub struct RetrieveCurrentMessageRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct RetrieveCurrentMessageResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length RPMI request message.
     pub request_message: [u8; 0],
 }
 
@@ -44,6 +49,7 @@ pub const COMPLETE_CURRENT_MESSAGE: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct CompleteCurrentMessageRequest {
+    /// Variable-length response payload for the current request.
     pub response_data: [u8; 0],
 }
 
@@ -51,7 +57,9 @@ pub struct CompleteCurrentMessageRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct CompleteCurrentMessageResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of messages currently available.
     pub num_messages: u32,
 }
 
@@ -59,5 +67,6 @@ pub struct CompleteCurrentMessageResponse {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u8)]
 pub enum EventId {
+    /// A new forwarded request message is available.
     NewMessage = 1,
 }

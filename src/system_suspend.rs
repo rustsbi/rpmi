@@ -32,6 +32,7 @@ pub const GET_ATTRIBUTES: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the suspend type.
     pub suspend_type: u32,
 }
 
@@ -39,7 +40,9 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
 }
 
@@ -50,9 +53,13 @@ pub const SUSPEND: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SuspendRequest {
+    /// Identifier of the hart.
     pub hart_id: u32,
+    /// Identifier of the suspend type.
     pub suspend_type: u32,
+    /// Low 32 bits of the hart resume address.
     pub resume_addr_low: u32,
+    /// High 32 bits of the hart resume address.
     pub resume_addr_high: u32,
 }
 

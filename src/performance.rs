@@ -67,7 +67,9 @@ pub const GET_NUM_DOMAINS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetNumDomainsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of domains provided by the platform.
     pub num_domains: u32,
 }
 
@@ -78,6 +80,7 @@ pub const GET_ATTRIBUTES: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
 }
 
@@ -85,10 +88,15 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of levels provided by the domain.
     pub num_levels: u32,
+    /// Minimum time between consecutive performance requests, in microseconds.
     pub transition_latency: u32,
+    /// Domain name, encoded as a null-terminated string when shorter than the field.
     pub domain_name: [u8; 16],
 }
 
@@ -99,7 +107,9 @@ pub const GET_SUPPORTED_LEVELS: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedLevelsRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Index of the requested performance level.
     pub perf_level_index: u32,
 }
 
@@ -107,10 +117,15 @@ pub struct GetSupportedLevelsRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedLevelsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length list of performance-level attributes.
     pub level: [[u32; 4]; 0],
 }
 
@@ -124,7 +139,9 @@ pub type GetLevelRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetLevelResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current performance level.
     pub level: u32,
 }
 
@@ -135,7 +152,9 @@ pub const SET_LEVEL: u8 = 0x06;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetLevelRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Requested performance level.
     pub level: u32,
 }
 
@@ -152,8 +171,11 @@ pub type GetLimitRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetLimitResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Maximum performance level.
     pub max_perf_level: u32,
+    /// Minimum performance level.
     pub min_perf_level: u32,
 }
 
@@ -164,8 +186,11 @@ pub const SET_LIMIT: u8 = 0x08;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetLimitRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Maximum performance level.
     pub max_perf_level: u32,
+    /// Minimum performance level.
     pub min_perf_level: u32,
 }
 
@@ -179,10 +204,15 @@ pub const GET_FAST_CHANNEL_REGION: u8 = 0x09;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelRegionResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Low 32 bits of the fast-channel region physical address.
     pub region_phys_addr_low: u32,
+    /// High 32 bits of the fast-channel region physical address.
     pub region_phys_addr_high: u32,
+    /// Low 32 bits of the fast-channel region size.
     pub region_size_low: u32,
+    /// High 32 bits of the fast-channel region size.
     pub region_size_high: u32,
 }
 
@@ -193,7 +223,9 @@ pub const GET_FAST_CHANNEL_ATTRIBUTES: u8 = 0x0a;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelAttributesRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// RPMI service identifier.
     pub service_id: u32,
 }
 
@@ -201,13 +233,21 @@ pub struct GetFastChannelAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Low 32 bits of the fast-channel offset within the region.
     pub fastchan_offset_low: u32,
+    /// High 32 bits of the fast-channel offset within the region.
     pub fastchan_offset_high: u32,
+    /// Fast-channel data size in bytes.
     pub fastchan_size: u32,
+    /// Low 32 bits of the doorbell address.
     pub db_addr_low: u32,
+    /// High 32 bits of the doorbell address.
     pub db_addr_high: u32,
+    /// Value to write to the doorbell register.
     pub db_write_value: u32,
 }
 
@@ -215,7 +255,9 @@ pub struct GetFastChannelAttributesResponse {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct PowerChangeEvent {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Power consumption associated with the performance level.
     pub power: u32,
 }
 
@@ -223,9 +265,13 @@ pub struct PowerChangeEvent {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct LevelAttribute {
+    /// Index of the performance level.
     pub index: u32,
+    /// Clock frequency associated with the performance level.
     pub clock_freq: u32,
+    /// Power cost associated with the performance level.
     pub power_cost: u32,
+    /// Transition latency for this performance level, in microseconds.
     pub transition_latency: u32,
 }
 
@@ -233,6 +279,7 @@ pub struct LevelAttribute {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct FastLevel {
+    /// Performance level carried by the fast channel.
     pub level: u32,
 }
 
@@ -240,7 +287,9 @@ pub struct FastLevel {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct FastLimit {
+    /// Maximum performance level.
     pub max_perf_level: u32,
+    /// Minimum performance level.
     pub min_perf_level: u32,
 }
 
@@ -248,8 +297,11 @@ pub struct FastLimit {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u8)]
 pub enum EventId {
+    /// The domain power consumption changed.
     PowerChange = 1,
+    /// The domain performance limit changed.
     LimitChange = 2,
+    /// The domain performance level changed.
     LevelChange = 3,
 }
 

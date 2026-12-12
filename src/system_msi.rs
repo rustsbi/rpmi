@@ -35,9 +35,13 @@ pub const GET_ATTRIBUTES: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of system MSI vectors provided by the platform.
     pub sys_num_msi: u32,
+    /// Flags word 0 returned by the operation.
     pub flags0: u32,
+    /// Flags word 1 returned by the operation.
     pub flags1: u32,
 }
 
@@ -48,6 +52,7 @@ pub const GET_MSI_ATTRIBUTES: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetMsiAttributesRequest {
+    /// Index of the system MSI vector.
     pub sys_msi_index: u32,
 }
 
@@ -55,9 +60,13 @@ pub struct GetMsiAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetMsiAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Flags word 0 returned by the operation.
     pub flags0: u32,
+    /// Flags word 1 returned by the operation.
     pub flags1: u32,
+    /// System MSI name, encoded as a null-terminated string when shorter than the field.
     pub sys_msi_name: [u8; 16],
 }
 
@@ -68,7 +77,9 @@ pub const SET_MSI_STATE: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetMsiStateRequest {
+    /// Index of the system MSI vector.
     pub sys_msi_index: u32,
+    /// Requested or current system MSI state.
     pub sys_msi_state: u32,
 }
 
@@ -85,7 +96,9 @@ pub type GetMsiStateRequest = GetMsiAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetMsiStateResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Requested or current system MSI state.
     pub sys_msi_state: u32,
 }
 
@@ -96,9 +109,13 @@ pub const SET_MSI_TARGET: u8 = 0x06;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetMsiTargetRequest {
+    /// Index of the system MSI vector.
     pub sys_msi_index: u32,
+    /// Low 32 bits of the system MSI address.
     pub sys_msi_address_low: u32,
+    /// High 32 bits of the system MSI address.
     pub sys_msi_address_high: u32,
+    /// Data value written to the system MSI address.
     pub sys_msi_data: u32,
 }
 
@@ -115,8 +132,12 @@ pub type GetMsiTargetRequest = GetMsiAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetMsiTargetResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Low 32 bits of the system MSI address.
     pub sys_msi_address_low: u32,
+    /// High 32 bits of the system MSI address.
     pub sys_msi_address_high: u32,
+    /// Data value written to the system MSI address.
     pub sys_msi_data: u32,
 }

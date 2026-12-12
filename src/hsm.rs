@@ -29,6 +29,7 @@ pub const GET_HART_STATUS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartStatusRequest {
+    /// Identifier of the hart.
     pub hart_id: u32,
 }
 
@@ -36,7 +37,9 @@ pub struct GetHartStatusRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartStatusResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current state of the hart.
     pub hart_state: u32,
 }
 
@@ -47,6 +50,7 @@ pub const GET_HART_LIST: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartListRequest {
+    /// Index of the first entry requested.
     pub start_index: u32,
 }
 
@@ -54,9 +58,13 @@ pub struct GetHartListRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartListResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length list of hart identifiers.
     pub hart_id: [u32; 0],
 }
 
@@ -70,9 +78,13 @@ pub type GetSuspendTypesRequest = GetHartListRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSuspendTypesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length list of supported suspend-type identifiers.
     pub suspend_type: [u32; 0],
 }
 
@@ -83,6 +95,7 @@ pub const GET_SUSPEND_INFO: u8 = 0x05;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSuspendInfoRequest {
+    /// Identifier of the suspend type.
     pub suspend_type: u32,
 }
 
@@ -90,11 +103,17 @@ pub struct GetSuspendInfoRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSuspendInfoResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Worst-case suspend entry latency, in microseconds.
     pub entry_latency: u32,
+    /// Worst-case suspend exit latency, in microseconds.
     pub exit_latency: u32,
+    /// Worst-case wake-up latency, in microseconds.
     pub wakeup_latency: u32,
+    /// Minimum residency time for the suspend state, in microseconds.
     pub min_residency: u32,
 }
 
@@ -105,8 +124,11 @@ pub const HART_START: u8 = 0x06;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct HartStartRequest {
+    /// Identifier of the hart.
     pub hart_id: u32,
+    /// Low 32 bits of the hart start address.
     pub start_addr_low: u32,
+    /// High 32 bits of the hart start address.
     pub start_addr_high: u32,
 }
 
@@ -129,9 +151,13 @@ pub const HART_SUSPEND: u8 = 0x08;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct HartSuspendRequest {
+    /// Identifier of the hart.
     pub hart_id: u32,
+    /// Identifier of the suspend type.
     pub suspend_type: u32,
+    /// Low 32 bits of the hart resume address.
     pub resume_addr_low: u32,
+    /// High 32 bits of the hart resume address.
     pub resume_addr_high: u32,
 }
 
