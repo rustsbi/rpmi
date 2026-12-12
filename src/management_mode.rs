@@ -4,6 +4,16 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x000b;
+/// RISC-V privilege levels from which MANAGEMENT_MODE is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// Shift of the major-version field in `GET_ATTRIBUTES.MM_VERSION`.
+pub const VERSION_MAJOR_SHIFT: u32 = 16;
+/// Mask of the major-version field in `GET_ATTRIBUTES.MM_VERSION`.
+pub const VERSION_MAJOR_MASK: u32 = 0xffff_0000;
+/// Mask of the minor-version field in `GET_ATTRIBUTES.MM_VERSION`.
+pub const VERSION_MINOR_MASK: u32 = 0x0000_ffff;
 
 /// `MM_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

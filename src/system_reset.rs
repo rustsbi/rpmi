@@ -4,6 +4,14 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0003;
+/// RISC-V privilege levels from which SYSTEM_RESET is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_MODE_ONLY;
+
+/// `GET_ATTRIBUTES.FLAGS` bit indicating that the reset type is supported.
+pub const ATTRIBUTE_SUPPORTED: u32 = 1 << 0;
+/// Mask of defined `GET_ATTRIBUTES.FLAGS` bits.
+pub const ATTRIBUTE_FLAGS_DEFINED_MASK: u32 = ATTRIBUTE_SUPPORTED;
 
 /// `SYSRST_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

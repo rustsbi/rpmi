@@ -4,6 +4,41 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0001;
+/// RISC-V privilege levels from which the BASE service group is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// RPMI major version field shift in 32-bit version values.
+const VERSION_MAJOR_SHIFT: u32 = 16;
+/// Major version of the RPMI specification.
+const SPEC_VERSION_MAJOR: u16 = 1;
+/// Minor version of the RPMI specification.
+const SPEC_VERSION_MINOR: u16 = 0;
+/// Version value returned for RPMI 1.0.
+pub const SPEC_VERSION: u32 =
+    ((SPEC_VERSION_MAJOR as u32) << VERSION_MAJOR_SHIFT) | SPEC_VERSION_MINOR as u32;
+
+/// RPMI implementation identifier assignments and ranges.
+pub mod implementation_id {
+    /// Implementation ID assigned to libRPMI.
+    pub const LIBRPMI: u32 = 0;
+    /// First implementation ID reserved for future standard assignments.
+    pub const RESERVED_MIN: u32 = 1;
+    /// Last implementation ID reserved for future standard assignments.
+    pub const RESERVED_MAX: u32 = 0x7fff_ffff;
+    /// First experimental implementation ID.
+    pub const EXPERIMENTAL_MIN: u32 = 0x8000_0000;
+    /// Last experimental implementation ID.
+    pub const EXPERIMENTAL_MAX: u32 = 0xffff_ffff;
+}
+
+/// `BASE_GET_ATTRIBUTES.FLAGS0` bit indicating notification support.
+pub const ATTRIBUTE_EVENT_NOTIFICATION_SUPPORTED: u32 = 1 << 0;
+/// `BASE_GET_ATTRIBUTES.FLAGS0` bit indicating an M-mode RPMI context.
+pub const ATTRIBUTE_CONTEXT_M_MODE: u32 = 1 << 1;
+/// Mask of defined bits in `BASE_GET_ATTRIBUTES.FLAGS0`.
+pub const ATTRIBUTE_FLAGS0_DEFINED_MASK: u32 =
+    ATTRIBUTE_EVENT_NOTIFICATION_SUPPORTED | ATTRIBUTE_CONTEXT_M_MODE;
 
 /// `BASE_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

@@ -22,3 +22,10 @@ pub enum Status {
     Io = -13,
     NoData = -14,
 }
+
+/// First status value reserved by RPMI for future standard definitions.
+pub const RESERVED_MIN: i32 = -127;
+/// Last status value reserved by RPMI for future standard definitions.
+pub const RESERVED_MAX: i32 = -15;
+/// Status values below this boundary are vendor or implementation specific.
+pub const IMPLEMENTATION_SPECIFIC_MAX: i32 = -128;

@@ -4,6 +4,26 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x000c;
+/// RISC-V privilege levels from which RAS_AGENT is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// Shift of the descriptor format field in `GET_ERR_SRC_DESC.FLAGS`.
+pub const DESCRIPTOR_FORMAT_SHIFT: u32 = 0;
+/// Mask of the descriptor format field in `GET_ERR_SRC_DESC.FLAGS`.
+pub const DESCRIPTOR_FORMAT_MASK: u32 = 0x0f;
+/// Mask of reserved bits in `GET_ERR_SRC_DESC.FLAGS`.
+pub const DESCRIPTOR_FLAGS_RESERVED_MASK: u32 = 0xffff_fff0;
+
+/// Standard error-source descriptor formats.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(u32)]
+pub enum DescriptorFormat {
+    /// ACPI GHESv2 descriptor format.
+    GhesV2 = 0,
+    /// Implementation-specific descriptor format.
+    ImplementationSpecific = 0x0f,
+}
 
 /// `RAS_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

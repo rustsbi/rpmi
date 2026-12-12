@@ -3,10 +3,31 @@
 //! Specification, section 1.1.1:
 //! <https://docs.riscv.org/reference/rpmi/v1.0/transport.html>.
 
+/// Width of one shared-memory queue word, in bytes.
+pub const WORD_SIZE_BYTES: usize = 4;
+/// Minimum shared-memory queue slot size, in bytes.
+pub const MIN_SLOT_SIZE_BYTES: usize = 64;
+/// Minimum shared-memory queue slot size, in words.
+pub const MIN_SLOT_WORDS: usize = MIN_SLOT_SIZE_BYTES / WORD_SIZE_BYTES;
+/// Queue slot index containing the consumer-owned head index.
+pub const HEAD_SLOT_INDEX: usize = 0;
+/// Queue slot index containing the producer-owned tail index.
+pub const TAIL_SLOT_INDEX: usize = 1;
+/// First queue slot index containing a message.
+pub const MESSAGE_SLOT_START_INDEX: usize = 2;
+/// Byte offset of the queue index in its slot.
+pub const QUEUE_INDEX_OFFSET_BYTES: usize = 0;
+/// Size of a queue index, in bytes.
+pub const QUEUE_INDEX_SIZE_BYTES: usize = WORD_SIZE_BYTES;
+
+/// Header flag asking the shared-memory transport to ring a response doorbell.
+pub const DOORBELL_REQUEST: u8 = crate::message::DOORBELL;
+
 /// Memory layout of one RPMI shared-memory queue.
 ///
-/// Slot size is `4 * SLOT_WORDS` bytes; `SLOT_WORDS` must be a power of two
-/// and at least 16. `MESSAGE_SLOTS >= 2` gives a usable ring with one slot empty.
+/// Slot size is `WORD_SIZE_BYTES * SLOT_WORDS` bytes; `SLOT_WORDS` must be a
+/// power of two and at least [`MIN_SLOT_WORDS`]. `MESSAGE_SLOTS >= 2` gives a
+/// usable ring with one slot empty.
 ///
 /// The shared-memory base address must be slot-aligned; this type does not
 /// enforce that placement.
