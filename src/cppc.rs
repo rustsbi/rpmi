@@ -4,6 +4,58 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0006;
+/// RISC-V privilege levels from which CPPC is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// CPPC fast-channel layout and attribute definitions.
+pub mod fast_channel {
+    /// Required alignment of the CPPC fast-channel region base, in bytes.
+    pub const REGION_ALIGNMENT: usize = 8;
+    /// CPPC fast-channel mode field shift in `GET_FAST_CHANNEL_REGION.FLAGS`.
+    pub const FAST_CHANNEL_MODE_SHIFT: u32 = 3;
+    /// Mask of the CPPC fast-channel mode field in the flags word.
+    pub const FAST_CHANNEL_MODE_MASK: u32 = 0b11 << FAST_CHANNEL_MODE_SHIFT;
+
+    /// Bit indicating that the CPPC performance-request doorbell is supported.
+    pub const DOORBELL_SUPPORTED: u32 = 1 << 0;
+    /// Bit position of the CPPC doorbell width field.
+    pub const DOORBELL_WIDTH_SHIFT: u32 = 1;
+    /// Mask of the CPPC doorbell width field.
+    pub const DOORBELL_WIDTH_MASK: u32 = 0b11 << DOORBELL_WIDTH_SHIFT;
+    /// Mask of all defined CPPC doorbell flags.
+    pub const DOORBELL_FLAGS_MASK: u32 = DOORBELL_SUPPORTED | DOORBELL_WIDTH_MASK;
+
+    /// Mask of all defined CPPC fast-channel region flags.
+    pub const FAST_CHANNEL_FLAGS_DEFINED_MASK: u32 = FAST_CHANNEL_MODE_MASK | DOORBELL_FLAGS_MASK;
+
+    /// CPPC performance-request fast-channel entry alignment, in bytes.
+    pub const FAST_CHANNEL_ENTRY_ALIGNMENT: usize = 8;
+    /// Size of a CPPC performance-request fast-channel entry, in bytes.
+    pub const PERFORMANCE_REQUEST_SIZE: usize = 8;
+    /// Offset of `PerformanceRequest::desired_performance`, in bytes.
+    pub const PERFORMANCE_REQUEST_DESIRED_OFFSET: usize = 0;
+    /// Offset of `PerformanceRequest::reserved`, in bytes.
+    pub const PERFORMANCE_REQUEST_RESERVED_OFFSET: usize = 4;
+    /// Offset of `AutonomousPerformanceRequest::minimum_performance`, in bytes.
+    pub const AUTONOMOUS_REQUEST_MINIMUM_OFFSET: usize = 0;
+    /// Offset of `AutonomousPerformanceRequest::maximum_performance`, in bytes.
+    pub const AUTONOMOUS_REQUEST_MAXIMUM_OFFSET: usize = 4;
+    /// Offset of `PerformanceFeedback::frequency_low`, in bytes.
+    pub const PERFORMANCE_FEEDBACK_FREQUENCY_LOW_OFFSET: usize = 0;
+    /// Offset of `PerformanceFeedback::frequency_high`, in bytes.
+    pub const PERFORMANCE_FEEDBACK_FREQUENCY_HIGH_OFFSET: usize = 4;
+
+    /// Encodings of the CPPC mode reported for performance-request fast-channels.
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    #[repr(u32)]
+    pub enum FastChannelMode {
+        /// The channel carries a desired performance level.
+        Normal = 0b00 << FAST_CHANNEL_MODE_SHIFT,
+        /// The channel carries minimum and maximum performance limits.
+        Autonomous = 0b01 << FAST_CHANNEL_MODE_SHIFT,
+    }
+}
 
 /// `CPPC_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

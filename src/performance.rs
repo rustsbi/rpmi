@@ -4,6 +4,52 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x000a;
+/// RISC-V privilege levels from which PERFORMANCE is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// `GET_ATTRIBUTES.FLAGS` bit indicating fast-channel support.
+pub const ATTRIBUTE_FAST_CHANNEL_SUPPORTED: u32 = 1 << 0;
+/// `GET_ATTRIBUTES.FLAGS` bit indicating performance-level changes are supported.
+pub const ATTRIBUTE_LEVEL_CHANGE_SUPPORTED: u32 = 1 << 1;
+/// `GET_ATTRIBUTES.FLAGS` bit indicating performance-limit changes are supported.
+pub const ATTRIBUTE_LIMIT_CHANGE_SUPPORTED: u32 = 1 << 2;
+/// Mask of defined `GET_ATTRIBUTES.FLAGS` bits.
+pub const ATTRIBUTE_FLAGS_DEFINED_MASK: u32 = ATTRIBUTE_FAST_CHANNEL_SUPPORTED
+    | ATTRIBUTE_LEVEL_CHANGE_SUPPORTED
+    | ATTRIBUTE_LIMIT_CHANGE_SUPPORTED;
+/// Mask of defined bits in `GET_SUPPORTED_LEVELS.FLAGS`.
+pub const SUPPORTED_LEVELS_FLAGS_DEFINED_MASK: u32 = 0;
+
+/// PERFORMANCE fast-channel layout and attribute definitions.
+pub mod fast_channel {
+    /// Required alignment of the PERFORMANCE fast-channel region base, in bytes.
+    pub const FAST_CHANNEL_REGION_ALIGNMENT: usize = 8;
+
+    /// Bit indicating that the PERFORMANCE fast-channel doorbell is supported.
+    pub const DOORBELL_SUPPORTED: u32 = 1 << 0;
+    /// Bit position of the PERFORMANCE doorbell width field.
+    pub const DOORBELL_WIDTH_SHIFT: u32 = 1;
+    /// Mask of the PERFORMANCE doorbell width field.
+    pub const DOORBELL_WIDTH_MASK: u32 = 0b11 << DOORBELL_WIDTH_SHIFT;
+    /// Mask of all defined PERFORMANCE doorbell flags.
+    pub const DOORBELL_FLAGS_MASK: u32 = DOORBELL_SUPPORTED | DOORBELL_WIDTH_MASK;
+
+    /// Mask of defined `GET_FAST_CHANNEL_ATTRIBUTES.FLAGS` bits.
+    pub const FAST_CHANNEL_ATTRIBUTES_FLAGS_DEFINED_MASK: u32 = DOORBELL_FLAGS_MASK;
+
+    /// Encodings of the PERFORMANCE doorbell register width.
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    #[repr(u32)]
+    pub enum DoorbellWidth {
+        /// An 8-bit register.
+        Bits8 = 0b00 << DOORBELL_WIDTH_SHIFT,
+        /// A 16-bit register.
+        Bits16 = 0b01 << DOORBELL_WIDTH_SHIFT,
+        /// A 32-bit register.
+        Bits32 = 0b10 << DOORBELL_WIDTH_SHIFT,
+    }
+}
 
 /// `PERF_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

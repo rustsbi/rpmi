@@ -61,6 +61,33 @@ fn signed_fields_and_message_encodings() {
     );
 }
 
+#[test]
+fn service_fast_channel_definitions_are_scoped() {
+    assert_eq!(cppc::fast_channel::REGION_ALIGNMENT, 8);
+    assert_eq!(cppc::fast_channel::DOORBELL_SUPPORTED, 1);
+    assert_eq!(cppc::fast_channel::DOORBELL_WIDTH_MASK, 0b11 << 1);
+    assert_eq!(
+        cppc::fast_channel::FastChannelMode::Autonomous as u32,
+        0b01 << 3
+    );
+    assert_eq!(
+        cppc::fast_channel::FAST_CHANNEL_FLAGS_DEFINED_MASK,
+        (0b11 << 1) | (0b11 << 3) | 1
+    );
+
+    assert_eq!(performance::fast_channel::FAST_CHANNEL_REGION_ALIGNMENT, 8);
+    assert_eq!(performance::fast_channel::DOORBELL_SUPPORTED, 1);
+    assert_eq!(performance::fast_channel::DOORBELL_WIDTH_MASK, 0b11 << 1);
+    assert_eq!(
+        performance::fast_channel::DoorbellWidth::Bits32 as u32,
+        0b10 << 1
+    );
+    assert_eq!(
+        performance::fast_channel::FAST_CHANNEL_ATTRIBUTES_FLAGS_DEFINED_MASK,
+        (0b11 << 1) | 1
+    );
+}
+
 macro_rules! layout {
     ($ty:ty, $size:expr; $($field:ident: $offset:expr),* $(,)?) => {
         assert_eq!(size_of::<$ty>(), $size, stringify!($ty));

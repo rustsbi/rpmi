@@ -4,6 +4,32 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0008;
+/// RISC-V privilege levels from which CLOCK is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// Mask of the clock-rate format field in `GET_ATTRIBUTES.FLAGS`.
+pub const RATE_FORMAT_MASK: u32 = 0b11;
+/// Mask of defined clock-rate format values.
+pub const RATE_FORMAT_DEFINED_MASK: u32 = 0b01;
+/// `SET_CONFIG.CONFIG` and `GET_CONFIG.CONFIG` bit indicating an enabled clock.
+pub const CONFIG_ENABLED: u32 = 1 << 0;
+/// Mask of defined bits in `SET_CONFIG.CONFIG` and `GET_CONFIG.CONFIG`.
+pub const CONFIG_DEFINED_MASK: u32 = CONFIG_ENABLED;
+/// Mask of the rate-rounding mode in `SET_RATE.FLAGS`.
+pub const SET_RATE_ROUNDING_MODE_MASK: u32 = 0b11;
+/// Mask of defined bits in `SET_RATE.FLAGS`.
+pub const SET_RATE_FLAGS_DEFINED_MASK: u32 = SET_RATE_ROUNDING_MODE_MASK;
+
+/// Clock-rate formats encoded in `GET_ATTRIBUTES.FLAGS[1:0]`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(u32)]
+pub enum RateFormat {
+    /// A list of discrete 64-bit rates.
+    Discrete = 0,
+    /// One or more linear ranges of 64-bit rates.
+    LinearRange = 1,
+}
 
 /// `CLK_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;
@@ -125,6 +151,24 @@ pub struct GetRateResponse {
     pub status: i32,
     pub clock_rate_low: u32,
     pub clock_rate_high: u32,
+}
+
+/// One clock-rate linear-range tuple in the `CLK_GET_SUPPORTED_RATES` response.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(C)]
+pub struct LinearRate {
+    /// Lower 32 bits of the minimum rate in hertz.
+    pub minimum_low: u32,
+    /// Upper 32 bits of the minimum rate in hertz.
+    pub minimum_high: u32,
+    /// Lower 32 bits of the maximum rate in hertz.
+    pub maximum_low: u32,
+    /// Upper 32 bits of the maximum rate in hertz.
+    pub maximum_high: u32,
+    /// Lower 32 bits of the step in hertz.
+    pub step_low: u32,
+    /// Upper 32 bits of the step in hertz.
+    pub step_high: u32,
 }
 
 /// `CLK_SET_RATE` rounding mode in `flags[1:0]`.

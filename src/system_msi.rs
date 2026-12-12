@@ -4,6 +4,20 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0002;
+/// RISC-V privilege levels from which SYSTEM_MSI is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// `SYS_MSI_STATE` bit indicating that the MSI is enabled.
+pub const STATE_ENABLED: u32 = 1 << 0;
+/// `SYS_MSI_STATE` bit indicating that the MSI is pending.
+pub const STATE_PENDING: u32 = 1 << 1;
+/// Mask of defined `SYS_MSI_STATE` bits.
+pub const STATE_DEFINED_MASK: u32 = STATE_ENABLED | STATE_PENDING;
+/// Mask of reserved bits in `SYS_MSI_STATE`.
+pub const STATE_RESERVED_MASK: u32 = !STATE_DEFINED_MASK;
+/// `GET_MSI_ATTRIBUTES.FLAGS0` bit preferring M-mode MSI handling.
+pub const MSI_ATTRIBUTE_PREFER_M_MODE: u32 = 1 << 0;
 
 /// `SYSMSI_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

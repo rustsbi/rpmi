@@ -4,6 +4,20 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0009;
+/// RISC-V privilege levels from which DEVICE_POWER is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// Mask of the power-state value in `power_state`.
+pub const STATE_VALUE_MASK: u32 = 0x0000_ffff;
+/// Mask of the context-lost bit in `power_state`.
+pub const STATE_CONTEXT_MASK: u32 = 1 << 16;
+/// Mask of reserved bits in `power_state`.
+pub const STATE_RESERVED_MASK: u32 = 0xfffe_0000;
+/// First vendor-specific power-state value.
+pub const STATE_VENDOR_SPECIFIC_MIN: u32 = 0x1000;
+/// Mask of defined bits in `GET_ATTRIBUTES.FLAGS`.
+pub const ATTRIBUTE_FLAGS_DEFINED_MASK: u32 = 0;
 
 /// `DPWR_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;
@@ -82,4 +96,4 @@ pub enum PowerState {
 }
 
 /// Power-state bit 16: context is lost.
-pub const STATE_CONTEXT_LOST: u32 = 65536;
+pub const STATE_CONTEXT_LOST: u32 = STATE_CONTEXT_MASK;

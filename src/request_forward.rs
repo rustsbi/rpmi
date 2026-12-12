@@ -4,6 +4,9 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x000d;
+/// RISC-V privilege levels from which REQUEST_FORWARD is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
 
 /// `REQFWD_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

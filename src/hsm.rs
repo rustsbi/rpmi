@@ -4,6 +4,14 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0005;
+/// RISC-V privilege levels from which HART_STATE_MANAGEMENT is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_MODE_ONLY;
+
+/// `GET_SUSPEND_INFO.FLAGS` bit indicating that the local timer stops on suspend.
+pub const SUSPEND_INFO_LOCAL_TIMER_STOPS: u32 = 1 << 0;
+/// Mask of defined `GET_SUSPEND_INFO.FLAGS` bits.
+pub const SUSPEND_INFO_FLAGS_DEFINED_MASK: u32 = SUSPEND_INFO_LOCAL_TIMER_STOPS;
 
 /// `HSM_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;

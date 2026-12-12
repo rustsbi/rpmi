@@ -4,6 +4,46 @@
 
 /// Service group ID.
 pub const SERVICE_GROUP_ID: u16 = 0x0007;
+/// RISC-V privilege levels from which VOLTAGE is accessible.
+pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
+    crate::service_group::M_AND_S_MODES;
+
+/// Shift of the voltage level format in `GET_ATTRIBUTES.FLAGS`.
+pub const LEVEL_FORMAT_SHIFT: u32 = 1;
+/// Mask of the voltage level format field in `GET_ATTRIBUTES.FLAGS`.
+pub const LEVEL_FORMAT_MASK: u32 = 0b111 << LEVEL_FORMAT_SHIFT;
+/// `GET_ATTRIBUTES.FLAGS` bit indicating an always-on voltage domain.
+pub const ATTRIBUTE_ALWAYS_ON: u32 = 1 << 0;
+/// Mask of defined `GET_ATTRIBUTES.FLAGS` bits.
+pub const ATTRIBUTE_FLAGS_DEFINED_MASK: u32 = LEVEL_FORMAT_MASK | ATTRIBUTE_ALWAYS_ON;
+/// `SET_CONFIG.CONFIG` and `GET_CONFIG.CONFIG` bit indicating enabled supply.
+pub const CONFIG_ENABLED: u32 = 1 << 0;
+/// Mask of defined bits in `SET_CONFIG.CONFIG` and `GET_CONFIG.CONFIG`.
+pub const CONFIG_DEFINED_MASK: u32 = CONFIG_ENABLED;
+/// Mask of defined bits in `GET_SUPPORTED_LEVELS.FLAGS`.
+pub const SUPPORTED_LEVELS_FLAGS_DEFINED_MASK: u32 = 0;
+
+/// Voltage-level formats encoded in `GET_ATTRIBUTES.FLAGS[3:1]`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(u32)]
+pub enum LevelFormat {
+    /// A list of discrete voltage values.
+    Discrete = 0,
+    /// One or more linear voltage ranges.
+    LinearRange = 1,
+}
+
+/// One voltage linear-range tuple in the `VOLT_GET_SUPPORTED_LEVELS` response.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(C)]
+pub struct LinearRange {
+    /// Lower voltage bound in microvolts.
+    pub minimum: u32,
+    /// Upper voltage bound in microvolts.
+    pub maximum: u32,
+    /// Voltage increment in microvolts.
+    pub step: u32,
+}
 
 /// `VOLT_ENABLE_NOTIFICATION`.
 pub const ENABLE_NOTIFICATION: u8 = 0x01;
