@@ -66,6 +66,9 @@ fn service_fast_channel_definitions_are_scoped() {
     assert_eq!(cppc::fast_channel::REGION_ALIGNMENT, 8);
     assert_eq!(cppc::fast_channel::DOORBELL_SUPPORTED, 1);
     assert_eq!(cppc::fast_channel::DOORBELL_WIDTH_MASK, 0b11 << 1);
+    assert_eq!(cppc::fast_channel::DOORBELL_WIDTH_8, 0b00 << 1);
+    assert_eq!(cppc::fast_channel::DOORBELL_WIDTH_16, 0b01 << 1);
+    assert_eq!(cppc::fast_channel::DOORBELL_WIDTH_32, 0b10 << 1);
     assert_eq!(
         cppc::fast_channel::FastChannelMode::Autonomous as u32,
         0b01 << 3
@@ -86,6 +89,11 @@ fn service_fast_channel_definitions_are_scoped() {
         performance::fast_channel::FAST_CHANNEL_ATTRIBUTES_FLAGS_DEFINED_MASK,
         (0b11 << 1) | 1
     );
+}
+
+#[test]
+fn system_msi_target_address_alignment() {
+    assert_eq!(system_msi::TARGET_ADDRESS_ALIGNMENT, 4);
 }
 
 macro_rules! layout {

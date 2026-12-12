@@ -8,6 +8,9 @@ pub const SERVICE_GROUP_ID: u16 = 0x0002;
 pub const ACCESSIBLE_PRIVILEGE_LEVELS: &[crate::service_group::PrivilegeLevel] =
     crate::service_group::M_AND_S_MODES;
 
+/// Required alignment of a system-MSI target address, in bytes.
+pub const TARGET_ADDRESS_ALIGNMENT: usize = 4;
+
 /// `SYS_MSI_STATE` bit indicating that the MSI is enabled.
 pub const STATE_ENABLED: u32 = 1 << 0;
 /// `SYS_MSI_STATE` bit indicating that the MSI is pending.
