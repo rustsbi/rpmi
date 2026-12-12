@@ -23,6 +23,12 @@ pub mod fast_channel {
     pub const DOORBELL_WIDTH_SHIFT: u32 = 1;
     /// Mask of the CPPC doorbell width field.
     pub const DOORBELL_WIDTH_MASK: u32 = 0b11 << DOORBELL_WIDTH_SHIFT;
+    /// Encoding for an 8-bit CPPC doorbell register.
+    pub const DOORBELL_WIDTH_8: u32 = 0b00 << DOORBELL_WIDTH_SHIFT;
+    /// Encoding for a 16-bit CPPC doorbell register.
+    pub const DOORBELL_WIDTH_16: u32 = 0b01 << DOORBELL_WIDTH_SHIFT;
+    /// Encoding for a 32-bit CPPC doorbell register.
+    pub const DOORBELL_WIDTH_32: u32 = 0b10 << DOORBELL_WIDTH_SHIFT;
     /// Mask of all defined CPPC doorbell flags.
     pub const DOORBELL_FLAGS_MASK: u32 = DOORBELL_SUPPORTED | DOORBELL_WIDTH_MASK;
 
