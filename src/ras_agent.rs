@@ -41,7 +41,9 @@ pub const GET_NUM_ERR_SRCS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetNumErrSrcsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of error sources provided by the platform.
     pub num_err_srcs: u32,
 }
 
@@ -52,6 +54,7 @@ pub const GET_ERR_SRCS_ID_LIST: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetErrSrcsIdListRequest {
+    /// Index of the first entry requested.
     pub start_index: u32,
 }
 
@@ -59,10 +62,15 @@ pub struct GetErrSrcsIdListRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetErrSrcsIdListResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length list of RAS error-source identifiers.
     pub ras_err_src_id: [u32; 0],
 }
 
@@ -73,7 +81,9 @@ pub const GET_ERR_SRC_DESC: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetErrSrcDescRequest {
+    /// RAS error-source identifier or variable-length list of identifiers.
     pub ras_err_src_id: u32,
+    /// Byte offset into the error-source descriptor.
     pub byte_offset: u32,
 }
 
@@ -81,9 +91,14 @@ pub struct GetErrSrcDescRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetErrSrcDescResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length RAS error-source descriptor bytes.
     pub err_src_desc: [u8; 0],
 }

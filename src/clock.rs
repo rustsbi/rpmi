@@ -47,7 +47,9 @@ pub const GET_NUM_CLOCKS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetNumClocksResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of clocks provided by the platform.
     pub num_clocks: u32,
 }
 
@@ -58,6 +60,7 @@ pub const GET_ATTRIBUTES: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the clock.
     pub clock_id: u32,
 }
 
@@ -65,10 +68,15 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of supported rates for the clock.
     pub num_rates: u32,
+    /// Worst-case time for the clock transition, in microseconds.
     pub transition_latency: u32,
+    /// Clock name, encoded as a null-terminated string when shorter than the field.
     pub clock_name: [u8; 16],
 }
 
@@ -79,7 +87,9 @@ pub const GET_SUPPORTED_RATES: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedRatesRequest {
+    /// Identifier of the clock.
     pub clock_id: u32,
+    /// Index of the requested clock rate.
     pub clock_rate_index: u32,
 }
 
@@ -87,10 +97,15 @@ pub struct GetSupportedRatesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedRatesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Variable-length list of clock rates.
     pub clock_rate: [[u32; 2]; 0],
 }
 
@@ -101,7 +116,9 @@ pub const SET_CONFIG: u8 = 0x05;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetConfigRequest {
+    /// Identifier of the clock.
     pub clock_id: u32,
+    /// Clock configuration value.
     pub config: u32,
 }
 
@@ -118,7 +135,9 @@ pub type GetConfigRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetConfigResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current clock configuration value.
     pub config: u32,
 }
 
@@ -129,9 +148,13 @@ pub const SET_RATE: u8 = 0x07;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetRateRequest {
+    /// Identifier of the clock.
     pub clock_id: u32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Low 32 bits of the clock rate.
     pub clock_rate_low: u32,
+    /// High 32 bits of the clock rate.
     pub clock_rate_high: u32,
 }
 
@@ -148,8 +171,11 @@ pub type GetRateRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetRateResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Low 32 bits of the clock rate.
     pub clock_rate_low: u32,
+    /// High 32 bits of the clock rate.
     pub clock_rate_high: u32,
 }
 

@@ -73,7 +73,9 @@ pub const PROBE_REG: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct ProbeRegRequest {
+    /// CPPC register identifier.
     pub reg_id: u32,
+    /// Identifier of the hart.
     pub hart_id: u32,
 }
 
@@ -81,7 +83,9 @@ pub struct ProbeRegRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct ProbeRegResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Register width in bits, or zero when the register is unsupported.
     pub reg_length: u32,
 }
 
@@ -95,8 +99,11 @@ pub type ReadRegRequest = ProbeRegRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct ReadRegResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Low 32 bits of the register value.
     pub data_low: u32,
+    /// High 32 bits of the register value.
     pub data_high: u32,
 }
 
@@ -107,9 +114,13 @@ pub const WRITE_REG: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct WriteRegRequest {
+    /// CPPC register identifier.
     pub reg_id: u32,
+    /// Identifier of the hart.
     pub hart_id: u32,
+    /// Low 32 bits of the register value.
     pub data_low: u32,
+    /// High 32 bits of the register value.
     pub data_high: u32,
 }
 
@@ -123,14 +134,23 @@ pub const GET_FAST_CHANNEL_REGION: u8 = 0x05;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelRegionResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Low 32 bits of the fast-channel region address.
     pub region_addr_low: u32,
+    /// High 32 bits of the fast-channel region address.
     pub region_addr_high: u32,
+    /// Low 32 bits of the fast-channel region size.
     pub region_size_low: u32,
+    /// High 32 bits of the fast-channel region size.
     pub region_size_high: u32,
+    /// Low 32 bits of the doorbell address.
     pub db_addr_low: u32,
+    /// High 32 bits of the doorbell address.
     pub db_addr_high: u32,
+    /// Value to write to the doorbell register.
     pub db_write_value: u32,
 }
 
@@ -141,6 +161,7 @@ pub const GET_FAST_CHANNEL_OFFSET: u8 = 0x06;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelOffsetRequest {
+    /// Identifier of the hart.
     pub hart_id: u32,
 }
 
@@ -148,10 +169,15 @@ pub struct GetFastChannelOffsetRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetFastChannelOffsetResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Low 32 bits of the performance-request offset within the fast-channel region.
     pub perf_request_offset_low: u32,
+    /// High 32 bits of the performance-request offset within the fast-channel region.
     pub perf_request_offset_high: u32,
+    /// Low 32 bits of the performance-feedback offset within the fast-channel region.
     pub perf_feedback_offset_low: u32,
+    /// High 32 bits of the performance-feedback offset within the fast-channel region.
     pub perf_feedback_offset_high: u32,
 }
 
@@ -162,6 +188,7 @@ pub const GET_HART_LIST: u8 = 0x07;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartListRequest {
+    /// Index of the first entry requested.
     pub start_index: u32,
 }
 
@@ -169,9 +196,13 @@ pub struct GetHartListRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetHartListResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Identifier of the hart.
     pub hart_id: [u32; 0],
 }
 
@@ -179,7 +210,9 @@ pub struct GetHartListResponse {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct PerformanceRequest {
+    /// Requested desired performance level.
     pub desired_performance: u32,
+    /// Reserved field. Transmit zero.
     pub reserved: u32,
 }
 
@@ -187,7 +220,9 @@ pub struct PerformanceRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct AutonomousPerformanceRequest {
+    /// Minimum performance level requested by the operating system.
     pub minimum_performance: u32,
+    /// Maximum performance level requested by the operating system.
     pub maximum_performance: u32,
 }
 
@@ -195,6 +230,8 @@ pub struct AutonomousPerformanceRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct PerformanceFeedback {
+    /// Low 32 bits of the performance frequency.
     pub frequency_low: u32,
+    /// High 32 bits of the performance frequency.
     pub frequency_high: u32,
 }

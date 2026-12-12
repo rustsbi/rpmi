@@ -35,7 +35,9 @@ pub const GET_NUM_DOMAINS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetNumDomainsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of domains provided by the platform.
     pub num_domains: u32,
 }
 
@@ -46,6 +48,7 @@ pub const GET_ATTRIBUTES: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
 }
 
@@ -53,9 +56,13 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Worst-case transition time between device power states, in microseconds.
     pub transition_latency: u32,
+    /// Domain name, encoded as a null-terminated string when shorter than the field.
     pub domain_name: [u8; 16],
 }
 
@@ -66,7 +73,9 @@ pub const SET_STATE: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetStateRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Requested or current device power state.
     pub power_state: u32,
 }
 
@@ -83,7 +92,9 @@ pub type GetStateRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetStateResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Requested or current device power state.
     pub power_state: u32,
 }
 
@@ -91,7 +102,9 @@ pub struct GetStateResponse {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u32)]
 pub enum PowerState {
+    /// The device is on.
     On = 0,
+    /// The device is off.
     Off = 3,
 }
 

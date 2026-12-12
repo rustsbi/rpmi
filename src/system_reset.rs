@@ -29,6 +29,7 @@ pub const GET_ATTRIBUTES: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the requested reset type.
     pub reset_type: u32,
 }
 
@@ -36,7 +37,9 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
 }
 

@@ -46,9 +46,13 @@ pub const HEADER_WORD1_TOKEN_MASK: u32 = 0xffff_0000;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u8)]
 pub enum MessageType {
+    /// Request that requires an acknowledgement.
     NormalRequest = 0,
+    /// Request that does not require an acknowledgement.
     PostedRequest = 1,
+    /// Response to a request.
     Acknowledgement = 2,
+    /// Asynchronous notification from the service provider.
     Notification = 3,
 }
 /// Shared-memory transport: request a doorbell for the response.
@@ -69,8 +73,11 @@ pub const EVENT_HEADER_RESERVED_MASK: u32 = 0xff00_0000;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u32)]
 pub enum NotificationRequestState {
+    /// Disable notifications for the event.
     Disable = 0,
+    /// Enable notifications for the event.
     Enable = 1,
+    /// Query the current notification state.
     Query = 2,
 }
 
@@ -88,10 +95,15 @@ pub enum NotificationState {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct Header {
+    /// RPMI service-group identifier.
     pub service_group_id: u16,
+    /// RPMI service identifier.
     pub service_id: u8,
+    /// Message flags.
     pub flags: u8,
+    /// Payload length in bytes.
     pub data_len: u16,
+    /// Request token copied into the response.
     pub token: u16,
 }
 
@@ -99,7 +111,9 @@ pub struct Header {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct Message<const WORDS: usize> {
+    /// Message or event header.
     pub header: Header,
+    /// Message payload as 32-bit words.
     pub data: [u32; WORDS],
 }
 
@@ -107,8 +121,11 @@ pub struct Message<const WORDS: usize> {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct EventHeader {
+    /// Payload length in bytes.
     pub data_len: u16,
+    /// Identifier of the notification event.
     pub event_id: u8,
+    /// Reserved field. Transmit zero.
     pub reserved: u8,
 }
 
@@ -116,7 +133,9 @@ pub struct EventHeader {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct Event<const WORDS: usize> {
+    /// Event header.
     pub header: EventHeader,
+    /// Event payload as 32-bit words.
     pub data: [u32; WORDS],
 }
 
@@ -124,6 +143,7 @@ pub struct Event<const WORDS: usize> {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct StatusResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
 }
 
@@ -131,7 +151,9 @@ pub struct StatusResponse {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct EnableNotificationRequest {
+    /// Identifier of the notification event.
     pub event_id: u32,
+    /// Requested notification state operation.
     pub req_state: u32,
 }
 
@@ -139,6 +161,8 @@ pub struct EnableNotificationRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct EnableNotificationResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current notification state.
     pub current_state: u32,
 }

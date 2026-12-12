@@ -61,7 +61,9 @@ pub const GET_NUM_DOMAINS: u8 = 0x02;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetNumDomainsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Number of domains provided by the platform.
     pub num_domains: u32,
 }
 
@@ -72,6 +74,7 @@ pub const GET_ATTRIBUTES: u8 = 0x03;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
 }
 
@@ -79,10 +82,15 @@ pub struct GetAttributesRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetAttributesResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of levels provided by the domain.
     pub num_levels: u32,
+    /// Worst-case time for the voltage transition, in microseconds.
     pub trans_latency: u32,
+    /// Domain name, encoded as a null-terminated string when shorter than the field.
     pub domain_name: [u8; 16],
 }
 
@@ -93,7 +101,9 @@ pub const GET_SUPPORTED_LEVELS: u8 = 0x04;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedLevelsRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Index of the requested voltage level.
     pub voltage_level_index: u32,
 }
 
@@ -101,10 +111,15 @@ pub struct GetSupportedLevelsRequest {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetSupportedLevelsResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Operation-specific flags.
     pub flags: u32,
+    /// Number of additional entries available after this response.
     pub remaining: u32,
+    /// Number of entries included in this response.
     pub returned: u32,
+    /// Voltage level or variable-length list of voltage levels, as indicated by the payload.
     pub voltage_level: [u32; 0],
 }
 
@@ -115,7 +130,9 @@ pub const SET_CONFIG: u8 = 0x05;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetConfigRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Voltage configuration value.
     pub config: u32,
 }
 
@@ -132,7 +149,9 @@ pub type GetConfigRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetConfigResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current voltage configuration value.
     pub config: u32,
 }
 
@@ -143,7 +162,9 @@ pub const SET_LEVEL: u8 = 0x07;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct SetLevelRequest {
+    /// Identifier of the domain.
     pub domain_id: u32,
+    /// Requested voltage level.
     pub voltage_level: i32,
 }
 
@@ -160,6 +181,8 @@ pub type GetLevelRequest = GetAttributesRequest;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(C)]
 pub struct GetLevelResponse {
+    /// RPMI status code returned by the operation.
     pub status: i32,
+    /// Current voltage level.
     pub voltage_level: i32,
 }
